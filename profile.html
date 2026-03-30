@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile â€” SkillSwap</title>
+  <meta name="description" content="Teacher profile and skills.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸŽ“</text></svg>">
+</head>
+<body>
+  <div class="page-wrapper">
+    <nav class="navbar">
+      <div class="navbar-inner">
+        <div class="navbar-content glass">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c0 2 6 3 6 3s6-1 6-3v-5"/>
+              </svg>
+            </div>
+            <span class="logo-text">SkillSwap</span>
+          </a>
+          <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="learn.html" class="nav-link">Learn</a>
+            <a href="teach.html" class="nav-link">Teach</a>
+            <a href="messages.html" class="nav-link nav-auth-user hidden nav-messages">Messages</a>
+            <a href="auth.html" class="nav-link nav-auth-guest">Sign In</a>
+            <a class="nav-link nav-auth-user hidden nav-user-name" id="navUserDesktop" href="profile.html"></a>
+            <a href="#" class="nav-link nav-auth-user hidden nav-logout">Log out</a>
+          </div>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="learn.html" class="nav-link">Learn</a>
+          <a href="teach.html" class="nav-link">Teach</a>
+          <a href="messages.html" class="nav-link nav-auth-user hidden nav-messages">Messages</a>
+          <a href="auth.html" class="nav-link nav-auth-guest">Sign In</a>
+          <a class="nav-link nav-auth-user hidden nav-user-name" href="profile.html"></a>
+          <a href="#" class="nav-link nav-auth-user hidden nav-logout">Log out</a>
+        </div>
+      </div>
+    </nav>
+
+    <main style="padding-top: 7rem; padding-bottom: 3rem;">
+      <div class="container">
+        <div class="flex justify-between items-center" style="gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+          <div>
+            <h2 class="section-title" style="margin-bottom: 0.25rem;" id="profileUsername">Loadingâ€¦</h2>
+            <p class="section-subtitle" style="margin-bottom: 0;" id="profileMeta"></p>
+          </div>
+          <a id="contactBtn" class="btn btn-primary" href="#" style="display:none;">Message</a>
+        </div>
+
+        <div class="glass" style="padding: 1rem; border-radius: var(--radius-xl); margin-bottom: 1.5rem;">
+          <div class="flex items-center" style="gap: 1rem; flex-wrap: wrap;">
+            <div id="profileAvatar" style="width: 56px; height: 56px; border-radius: 9999px; background: rgba(255,255,255,0.7); display:flex; align-items:center; justify-content:center; font-weight: 700;"></div>
+            <div style="flex: 1; min-width: 240px;">
+              <div class="section-subtitle" style="margin: 0;" id="profileBio"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="profileSkills"></div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-gradient"></div>
+      <div class="footer-content">
+        <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border-top: none;">
+          <p>&copy; 2024 SkillSwap. All rights reserved.</p>
+          <p>Made with passion for lifelong learners</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js?v=4"></script>
+  <script src="js/session-nav.js"></script>
+  <script>
+    function parseUserId() {
+      var params = new URLSearchParams(window.location.search);
+      var v = params.get('user_id');
+      if (!v) return 0;
+      var n = parseInt(v, 10);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function esc(s) {
+      if (s == null) return '';
+      var div = document.createElement('div');
+      div.textContent = String(s);
+      return div.innerHTML;
+    }
+
+    function loadProfile(userId) {
+      return fetch('api/user.php?user_id=' + encodeURIComponent(String(userId)), {
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' }
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (!data.success) throw new Error(data.message || 'User not found');
+          return data.data.user;
+        });
+    }
+
+    function loadTeacherSkills(userId) {
+      return fetch('api/skills.php?user_id=' + encodeURIComponent(String(userId)) + '&limit=100', {
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' }
+      })
+        .then(function (r) { return r.json(); })
+        .then(function (data) {
+          if (!data.success) throw new Error(data.message || 'Could not load skills');
+          return (data.data && data.data.skills) ? data.data.skills : [];
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      var userId = parseUserId();
+      if (!userId) {
+        document.getElementById('profileUsername').textContent = 'User not found';
+        return;
+      }
+
+      var contactBtn = document.getElementById('contactBtn');
+      var usernameEl = document.getElementById('profileUsername');
+      var metaEl = document.getElementById('profileMeta');
+      var skillsEl = document.getElementById('profileSkills');
+
+      contactBtn.style.display = 'none';
+      skillsEl.innerHTML = '';
+      usernameEl.textContent = 'Loadingâ€¦';
+      metaEl.textContent = '';
+
+      loadProfile(userId)
+        .then(function (user) {
+          usernameEl.textContent = user.username;
+          metaEl.textContent = 'Credits: ' + user.credits;
+          contactBtn.href = 'messages.html?teacher_id=' + encodeURIComponent(String(userId));
+          contactBtn.style.display = '';
+          var avatar = document.getElementById('profileAvatar');
+          var bio = document.getElementById('profileBio');
+          var initials = (user.username || '?').slice(0, 1).toUpperCase();
+          if (avatar) {
+            if (user.avatar_url) {
+              avatar.innerHTML = '<img src="' + esc(user.avatar_url) + '" alt="" style="width:56px;height:56px;border-radius:9999px;object-fit:cover;">';
+            } else {
+              avatar.textContent = initials;
+            }
+          }
+          if (bio) {
+            bio.textContent = user.bio ? user.bio : 'No bio yet.';
+          }
+          return loadTeacherSkills(userId);
+        })
+        .then(function (skills) {
+          skillsEl.innerHTML = skills.length ? skills.map(function (s, idx) { return createSkillCard(s, idx); }).join('') : '';
+        })
+        .catch(function (err) {
+          usernameEl.textContent = 'User not found';
+          metaEl.textContent = '';
+          skillsEl.innerHTML = '';
+        });
+    });
+  </script>
+</body>
+</html>
+

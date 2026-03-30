@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Messages â€” SkillSwap</title>
+  <meta name="description" content="Private messages between you and your teacher.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸŽ“</text></svg>">
+</head>
+<body>
+  <div class="page-wrapper">
+    <nav class="navbar">
+      <div class="navbar-inner">
+        <div class="navbar-content glass">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c0 2 6 3 6 3s6-1 6-3v-5"/>
+              </svg>
+            </div>
+            <span class="logo-text">SkillSwap</span>
+          </a>
+          <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="learn.html" class="nav-link">Learn</a>
+            <a href="teach.html" class="nav-link">Teach</a>
+            <a href="messages.html" class="nav-link nav-auth-user hidden nav-messages">Messages</a>
+            <a href="auth.html" class="nav-link nav-auth-guest">Sign In</a>
+            <span class="nav-link nav-auth-user hidden nav-user-name" id="navUserDesktop"></span>
+            <a href="#" class="nav-link nav-auth-user hidden nav-logout">Log out</a>
+          </div>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="learn.html" class="nav-link">Learn</a>
+          <a href="teach.html" class="nav-link">Teach</a>
+          <a href="messages.html" class="nav-link nav-auth-user hidden nav-messages">Messages</a>
+          <a href="auth.html" class="nav-link nav-auth-guest">Sign In</a>
+          <span class="nav-link nav-auth-user hidden nav-user-name"></span>
+          <a href="#" class="nav-link nav-auth-user hidden nav-logout">Log out</a>
+        </div>
+      </div>
+    </nav>
+
+    <main style="padding-top: 7rem; padding-bottom: 3rem;">
+      <div class="container">
+        <div class="flex justify-between items-center" style="gap: 1rem; margin-bottom: 1.5rem; flex-wrap: wrap;">
+          <div>
+            <h2 class="section-title" style="margin-bottom: 0.25rem;">Messages</h2>
+            <p class="section-subtitle" style="margin-bottom: 0;" id="otherSubtitle">Loadingâ€¦</p>
+          </div>
+          <a id="profileBtn" class="btn btn-secondary" href="#" style="display:none;">View profile</a>
+          <a href="learn.html" class="btn btn-secondary">Back to Learn</a>
+        </div>
+
+        <div id="messagesError" class="auth-feedback error hidden" style="margin-bottom: 1rem;"></div>
+
+        <div class="glass" style="padding: 1rem; border-radius: var(--radius-xl);">
+          <div id="inboxWrap" style="display:none;">
+            <div class="section-subtitle" style="margin-bottom: 0.75rem;" id="inboxSubtitle">Loading…</div>
+            <div id="inboxList" class="skills-grid" style="grid-template-columns: 1fr; gap: 0.75rem;"></div>
+          </div>
+          <div id="thread" class="message-thread"></div>
+
+          <form id="messageForm" class="message-composer">
+            <textarea id="messageBody" class="form-input" rows="3" placeholder="Type your messageâ€¦" required></textarea>
+            <div style="display:flex; gap: 0.75rem; align-items:center; justify-content: flex-end; margin-top: 0.75rem;">
+              <button type="submit" class="btn btn-primary" id="sendBtn">Send</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-gradient"></div>
+      <div class="footer-content">
+        <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border-top: none;">
+          <p>&copy; 2024 SkillSwap. All rights reserved.</p>
+          <p>Made with passion for lifelong learners</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js?v=5"></script>
+  <script src="js/session-nav.js"></script>
+  <script>
+    var meId = null;
+    var otherId = null;
+    var inboxData = null;
+
+    function esc(s) {
+      if (s == null) return '';
+      var div = document.createElement('div');
+      div.textContent = String(s);
+      return div.innerHTML;
+    }
+
+    function showError(msg) {
+      var el = document.getElementById('messagesError');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    function hideError() {
+      var el = document.getElementById('messagesError');
+      if (!el) return;
+      el.textContent = '';
+      el.classList.add('hidden');
+    }
+
+    function parseTeacherId() {
+      var params = new URLSearchParams(window.location.search);
+      var v = params.get('teacher_id');
+      if (!v) return 0;
+      var n = parseInt(v, 10);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function showInbox(conversations) {
+      var thread = document.getElementById('thread');
+      var form = document.getElementById('messageForm');
+      var err = document.getElementById('messagesError');
+      if (thread) thread.innerHTML = '';
+      if (form) form.style.display = 'none';
+
+      var inboxList = document.getElementById('inboxList');
+      var inboxWrap = document.getElementById('inboxWrap');
+      if (!inboxList || !inboxWrap) return;
+
+      inboxList.innerHTML = conversations && conversations.length
+        ? conversations.map(function (c) {
+            return '<a class="btn btn-secondary" style="display:block; text-align:left; margin-bottom: 0.5rem;" href="messages.html?teacher_id=' + encodeURIComponent(String(c.other_id)) + '">Chat with ' + esc(c.other_username) + '</a>';
+          }).join('')
+        : '<div class="empty-state-text">No conversations yet.</div>';
+
+      inboxWrap.style.display = 'block';
+      if (err) err.classList.add('hidden');
+      var otherSubtitle = document.getElementById('otherSubtitle');
+      if (otherSubtitle) otherSubtitle.textContent = 'Your conversations';
+    }
+
+    function showThread() {
+      var inboxWrap = document.getElementById('inboxWrap');
+      if (inboxWrap) inboxWrap.style.display = 'none';
+      var form = document.getElementById('messageForm');
+      if (form) form.style.display = '';
+    }
+
+    function renderThread(messages, me) {
+      var thread = document.getElementById('thread');
+      if (!thread) return;
+      meId = me.id;
+      if (!messages || !messages.length) {
+        thread.innerHTML = '<div class="empty-state-text" style="padding: 1.25rem 0 0;">No messages yet. Say hi!</div>';
+        return;
+      }
+      thread.innerHTML = messages.map(function (m) {
+        var mine = String(m.sender_id) === String(meId);
+        var cls = mine ? 'message-bubble me' : 'message-bubble';
+        return '<div class="' + cls + '"><div class="message-body">' + esc(m.body) + '</div><div class="message-meta">' + esc(m.created_at) + '</div></div>';
+      }).join('');
+      thread.scrollTop = thread.scrollHeight;
+    }
+
+    function loadMessages() {
+      hideError();
+      showThread();
+
+      var thread = document.getElementById('thread');
+      if (thread) thread.innerHTML = '';
+
+      fetch('api/messages.php?teacher_id=' + encodeURIComponent(String(otherId)), {
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' }
+      })
+        .then(function (r) {
+          return r.text().then(function (t) {
+            try {
+              return { ok: r.ok, status: r.status, json: t ? JSON.parse(t) : {} };
+            } catch (e) {
+              throw new Error('Server returned non-JSON for api/messages.php (' + r.status + ')');
+            }
+          });
+        })
+        .then(function (res) {
+          if (!res.ok) {
+            showError((res.json && res.json.message) ? res.json.message : 'Server error');
+            return;
+          }
+          if (!res.json.success) {
+            showError((res.json && res.json.message) ? res.json.message : 'Could not load messages.');
+            return;
+          }
+          if (res.json.data && res.json.data.other) {
+            document.getElementById('otherSubtitle').textContent = 'Chat with ' + res.json.data.other.username;
+            var profileBtn = document.getElementById('profileBtn');
+            if (profileBtn) {
+              profileBtn.href = 'profile.html?user_id=' + encodeURIComponent(String(res.json.data.other.id));
+              profileBtn.style.display = '';
+            }
+          }
+          renderThread((res.json.data && res.json.data.messages) ? res.json.data.messages : [], (res.json.data && res.json.data.me) ? res.json.data.me : { id: 0 });
+        })
+        .catch(function (err) {
+          showError(err && err.message ? err.message : 'Could not reach the server.');
+        });
+    }
+
+    function loadInbox() {
+      hideError();
+      fetch('api/messages.php', {
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' }
+      })
+        .then(function (r) {
+          return r.text().then(function (t) {
+            try {
+              return { ok: r.ok, status: r.status, json: t ? JSON.parse(t) : {} };
+            } catch (e) {
+              throw new Error('Server returned non-JSON for api/messages.php (' + r.status + ')');
+            }
+          });
+        })
+        .then(function (res) {
+          if (!res.ok || !res.json.success) {
+            showError((res.json && res.json.message) ? res.json.message : 'Could not load inbox.');
+            return;
+          }
+          inboxData = res.json.data || {};
+          showInbox(inboxData.conversations || []);
+        })
+        .catch(function (err) {
+          showError(err && err.message ? err.message : 'Could not reach the server.');
+        });
+    }
+
+    function sendMessage(body) {
+      var fd = new FormData();
+      fd.append('teacher_id', String(otherId));
+      fd.append('body', body);
+      document.getElementById('sendBtn').disabled = true;
+
+      fetch('api/messages.php', {
+        method: 'POST',
+        body: fd,
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' }
+      })
+        .then(function (r) {
+          return r.text().then(function (t) {
+            try {
+              return { ok: r.ok, status: r.status, json: t ? JSON.parse(t) : {} };
+            } catch (e) {
+              throw new Error('Server returned non-JSON for api/messages.php (' + r.status + ')');
+            }
+          });
+        })
+        .then(function (res) {
+          if (!res.ok || !res.json.success) {
+            showError((res.json && res.json.message) ? res.json.message : 'Could not send message.');
+            return;
+          }
+          loadMessages();
+          document.getElementById('messageBody').value = '';
+        })
+        .catch(function (err) {
+          showError(err && err.message ? err.message : 'Could not reach the server.');
+        })
+        .finally(function () {
+          document.getElementById('sendBtn').disabled = false;
+        });
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      otherId = parseTeacherId();
+      if (!otherId) {
+        loadInbox();
+      }
+      if (otherId) loadMessages();
+
+      var form = document.getElementById('messageForm');
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var body = document.getElementById('messageBody').value.trim();
+          if (!body) return;
+          if (!otherId) {
+            showError('Select a teacher from your inbox.');
+            return;
+          }
+          sendMessage(body);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
+

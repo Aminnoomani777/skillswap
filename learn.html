@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills to Learn | SkillSwap</title>
+  <meta name="description" content="Browse and discover skills you can learn from expert instructors.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸŽ“</text></svg>">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="navbar-inner">
+        <div class="navbar-content glass">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c0 2 6 3 6 3s6-1 6-3v-5"/>
+              </svg>
+            </div>
+            <span class="logo-text">SkillSwap</span>
+          </a>
+          
+          <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="learn.html" class="nav-link active">Learn</a>
+            <a href="teach.html" class="nav-link">Teach</a>
+            <a href="messages.html" class="nav-link nav-auth-user hidden nav-messages">Messages</a>
+            <a href="auth.html" class="nav-link nav-auth-guest">Sign In</a>
+            <span class="nav-link nav-auth-user hidden nav-user-name" id="navUserDesktop"></span>
+            <a href="#" class="nav-link nav-auth-user hidden nav-logout">Log out</a>
+          </div>
+          
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        
+        <div class="mobile-menu" id="mobileMenu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="learn.html" class="nav-link active">Learn</a>
+          <a href="teach.html" class="nav-link">Teach</a>
+          <a href="messages.html" class="nav-link nav-auth-user hidden nav-messages">Messages</a>
+          <a href="auth.html" class="nav-link nav-auth-guest">Sign In</a>
+          <span class="nav-link nav-auth-user hidden nav-user-name"></span>
+          <a href="#" class="nav-link nav-auth-user hidden nav-logout">Log out</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main style="padding-top: 7rem; padding-bottom: 3rem;">
+      <div class="container">
+        <!-- Page Header -->
+        <div class="section-header">
+          <h2 class="section-title">Skills You Can Learn</h2>
+          <p class="section-subtitle">Discover a wide range of skills taught by passionate instructors. Start your learning journey today.</p>
+        </div>
+
+        <div id="skillsLoadBanner" class="auth-feedback hidden" role="status" style="margin-bottom: 1rem;"></div>
+        
+        <!-- Search & Filters -->
+        <div class="search-bar glass animate-fade-in-up">
+          <div class="flex flex-col" style="gap: 1rem;">
+            <div class="flex" style="gap: 1rem; flex-wrap: wrap;">
+              <!-- Search Input -->
+              <div class="search-input-wrapper" style="flex: 1; min-width: 200px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search skills, instructors, categories..." oninput="filterSkills()">
+                <button class="search-clear hidden" id="searchClear" onclick="clearSearch()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                  </svg>
+                </button>
+              </div>
+              
+              <!-- Mobile Filter Toggle -->
+              <button class="filters-toggle" id="filtersToggle" onclick="toggleFilters()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="21" x2="4" y2="14"/>
+                  <line x1="4" y1="10" x2="4" y2="3"/>
+                  <line x1="12" y1="21" x2="12" y2="12"/>
+                  <line x1="12" y1="8" x2="12" y2="3"/>
+                  <line x1="20" y1="21" x2="20" y2="16"/>
+                  <line x1="20" y1="12" x2="20" y2="3"/>
+                  <line x1="1" y1="14" x2="7" y2="14"/>
+                  <line x1="9" y1="8" x2="15" y2="8"/>
+                  <line x1="17" y1="16" x2="23" y2="16"/>
+                </svg>
+                Filters
+              </button>
+              
+              <!-- Desktop Filters -->
+              <div class="filters-row">
+                <select class="filter-select" id="categoryFilter" onchange="filterSkills()">
+                  <option value="All">All Categories</option>
+                  <option value="Photography">Photography</option>
+                  <option value="Music">Music</option>
+                  <option value="Wellness">Wellness</option>
+                  <option value="Art">Art</option>
+                  <option value="Cooking">Cooking</option>
+                  <option value="Technology">Technology</option>
+                  <option value="Languages">Languages</option>
+                  <option value="Crafts">Crafts</option>
+                  <option value="Dance">Dance</option>
+                  <option value="Lifestyle">Lifestyle</option>
+                </select>
+                
+                <select class="filter-select" id="levelFilter" onchange="filterSkills()">
+                  <option value="All Levels">All Levels</option>
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+                
+                <select class="filter-select" id="sortFilter" onchange="filterSkills()">
+                  <option value="popular">Most Popular</option>
+                  <option value="rating">Highest Rated</option>
+                  <option value="price-low">Price: Low to High</option>
+                  <option value="price-high">Price: High to Low</option>
+                </select>
+              </div>
+            </div>
+            
+            <!-- Mobile Filters Panel -->
+            <div class="mobile-filters hidden" id="mobileFilters" style="display: none; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+              <select class="filter-select" id="categoryFilterMobile" onchange="syncFilters('category')">
+                <option value="All">All Categories</option>
+                <option value="Photography">Photography</option>
+                <option value="Music">Music</option>
+                <option value="Wellness">Wellness</option>
+                <option value="Art">Art</option>
+                <option value="Cooking">Cooking</option>
+                <option value="Technology">Technology</option>
+                <option value="Languages">Languages</option>
+                <option value="Crafts">Crafts</option>
+                <option value="Dance">Dance</option>
+                <option value="Lifestyle">Lifestyle</option>
+              </select>
+              
+              <select class="filter-select" id="levelFilterMobile" onchange="syncFilters('level')">
+                <option value="All Levels">All Levels</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+              
+              <select class="filter-select" id="sortFilterMobile" style="grid-column: span 2;" onchange="syncFilters('sort')">
+                <option value="popular">Most Popular</option>
+                <option value="rating">Highest Rated</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Results Info -->
+          <div class="results-info">
+            <p class="results-count">
+              Showing <span id="resultsCount">16</span> skills
+            </p>
+            <button class="clear-filters" id="clearFilters" onclick="clearAllFilters()">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+              Clear filters
+            </button>
+          </div>
+        </div>
+        
+        <!-- Skills Grid -->
+        <div class="skills-grid" id="skillsGrid">
+          <!-- Skills will be populated by JavaScript -->
+        </div>
+        
+        <!-- Empty State -->
+        <div class="empty-state glass hidden" id="emptyState">
+          <div class="empty-state-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+          <h3 class="empty-state-title">No skills found</h3>
+          <p class="empty-state-text" id="emptyStateText">Try adjusting your search or filter criteria</p>
+          <button class="btn btn-primary" onclick="clearAllFilters()">Clear All Filters</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-gradient"></div>
+      <div class="footer-content">
+        <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border-top: none;">
+          <p>&copy; 2024 SkillSwap. All rights reserved.</p>
+          <p>Made with passion for lifelong learners</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js?v=5"></script>
+  <script src="js/session-nav.js"></script>
+  <script>
+    var skillsList = [];
+    var skillsLoadError = '';
+
+    function skillsApiUrl() {
+      var u = new URL('api/skills.php', window.location.href);
+      u.searchParams.set('limit', '100');
+      return u.href;
+    }
+
+    function setLoadBanner(message, isError) {
+      var el = document.getElementById('skillsLoadBanner');
+      if (!el) return;
+      if (!message) {
+        el.classList.add('hidden');
+        el.textContent = '';
+        return;
+      }
+      el.className = 'auth-feedback ' + (isError ? 'error' : 'success');
+      el.classList.remove('hidden');
+      el.textContent = message;
+    }
+
+    function resetLearnFiltersUi() {
+      var si = document.getElementById('searchInput');
+      if (si) si.value = '';
+      var cat = document.getElementById('categoryFilter');
+      if (cat) cat.value = 'All';
+      var lev = document.getElementById('levelFilter');
+      if (lev) lev.value = 'All Levels';
+      var sort = document.getElementById('sortFilter');
+      if (sort) sort.value = 'popular';
+      var cm = document.getElementById('categoryFilterMobile');
+      if (cm) cm.value = 'All';
+      var lm = document.getElementById('levelFilterMobile');
+      if (lm) lm.value = 'All Levels';
+      var sm = document.getElementById('sortFilterMobile');
+      if (sm) sm.value = 'popular';
+      var sc = document.getElementById('searchClear');
+      if (sc) sc.classList.add('hidden');
+      var cf = document.getElementById('clearFilters');
+      if (cf) cf.classList.remove('show');
+    }
+
+    function finishSkillsLoad() {
+      resetLearnFiltersUi();
+      filterSkills();
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      skillsLoadError = '';
+      setLoadBanner('', false);
+
+      fetch(skillsApiUrl(), {
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json', 'X-Requested-With': 'XMLHttpRequest' }
+      })
+        .then(function (r) {
+          return r.text().then(function (text) {
+            var data;
+            try {
+              data = text ? JSON.parse(text) : {};
+            } catch (e) {
+              throw new Error(
+                'api/skills.php did not return JSON (HTTP ' + r.status + '). Open the site via your Laragon URL (not file://) and check PHP errors for api/skills.php.'
+              );
+            }
+            if (!r.ok) {
+              throw new Error((data && data.message) ? data.message : 'HTTP ' + r.status);
+            }
+            return data;
+          });
+        })
+        .then(function (data) {
+          if (data.success && data.data && Array.isArray(data.data.skills)) {
+            skillsLoadError = '';
+            skillsList = data.data.skills;
+            if (skillsList.length === 0) {
+              setLoadBanner('No skills in the database yet. Go to Teach â†’ Post a Skill (while logged in).', false);
+            } else {
+              setLoadBanner('', false);
+            }
+          } else {
+            skillsList = [];
+            skillsLoadError = (data && data.message) ? data.message : 'Could not load skills.';
+            setLoadBanner(skillsLoadError, true);
+          }
+          finishSkillsLoad();
+        })
+        .catch(function (err) {
+          skillsList = [];
+          skillsLoadError = err && err.message ? err.message : 'Network error loading skills.';
+          setLoadBanner(skillsLoadError, true);
+          if (typeof skillsData !== 'undefined' && skillsData.length) {
+            skillsList = skillsData.slice();
+            setLoadBanner(
+              'Could not load skills from the server â€” showing sample listings. Use your Laragon vhost (e.g. http://skillswap.test/learn.html) and clear browser cache. Details: ' +
+                skillsLoadError,
+              true
+            );
+          }
+          finishSkillsLoad();
+        });
+    });
+    
+    function renderSkills(skills) {
+      const container = document.getElementById('skillsGrid');
+      const emptyState = document.getElementById('emptyState');
+      const resultsCount = document.getElementById('resultsCount');
+      const emptyText = document.getElementById('emptyStateText');
+      
+      resultsCount.textContent = skills.length;
+      
+      if (skills.length === 0) {
+        container.style.display = 'none';
+        emptyState.classList.remove('hidden');
+        if (emptyText) {
+          if (skillsList.length === 0 && !skillsLoadError) {
+            emptyText.textContent = 'Nothing posted yet. Open Teach, click Post a Skill, fill the form, and submit (you must be logged in).';
+          } else if (skillsList.length === 0 && skillsLoadError) {
+            emptyText.textContent = 'Fix the issue above, then refresh. If the database is empty, post a skill from Teach.';
+          } else {
+            emptyText.textContent = 'Try adjusting your search or filter criteria';
+          }
+        }
+      } else {
+        container.style.display = 'grid';
+        emptyState.classList.add('hidden');
+        container.innerHTML = skills.map((skill, index) => createSkillCard(skill, index)).join('');
+      }
+    }
+    
+    function filterSkills() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const category = document.getElementById('categoryFilter').value;
+      const level = document.getElementById('levelFilter').value;
+      const sort = document.getElementById('sortFilter').value;
+      
+      // Show/hide search clear button
+      const searchClear = document.getElementById('searchClear');
+      if (search) {
+        searchClear.classList.remove('hidden');
+      } else {
+        searchClear.classList.add('hidden');
+      }
+      
+      // Show/hide clear all filters button
+      const clearFilters = document.getElementById('clearFilters');
+      if (search || category !== 'All' || level !== 'All Levels') {
+        clearFilters.classList.add('show');
+      } else {
+        clearFilters.classList.remove('show');
+      }
+      
+      let filtered = skillsList.filter(skill => {
+        const matchesSearch = !search || 
+          skill.title.toLowerCase().includes(search) ||
+          (skill.description && skill.description.toLowerCase().includes(search)) ||
+          skill.instructor.toLowerCase().includes(search) ||
+          skill.category.toLowerCase().includes(search);
+        
+        const matchesCategory = category === 'All' || skill.category === category;
+        const matchesLevel = level === 'All Levels' || skill.level === level;
+        
+        return matchesSearch && matchesCategory && matchesLevel;
+      });
+      
+      const ra = (x) => {
+        const n = Number(x && x.rating);
+        return Number.isFinite(n) && n > 0 ? n : 0;
+      };
+      const ts = (x) => {
+        if (!x.created_at) return 0;
+        const t = Date.parse(x.created_at);
+        return isNaN(t) ? 0 : t;
+      };
+
+      switch (sort) {
+        case 'price-low':
+          filtered.sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
+          break;
+        case 'price-high':
+          filtered.sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
+          break;
+        case 'rating':
+          filtered.sort((a, b) => ra(b) - ra(a));
+          break;
+        case 'popular':
+        default:
+          filtered.sort((a, b) => ts(b) - ts(a));
+          break;
+      }
+      
+      renderSkills(filtered);
+    }
+    
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      filterSkills();
+    }
+    
+    function clearAllFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('categoryFilter').value = 'All';
+      document.getElementById('levelFilter').value = 'All Levels';
+      document.getElementById('sortFilter').value = 'popular';
+      
+      // Sync mobile filters
+      document.getElementById('categoryFilterMobile').value = 'All';
+      document.getElementById('levelFilterMobile').value = 'All Levels';
+      document.getElementById('sortFilterMobile').value = 'popular';
+      
+      filterSkills();
+    }
+    
+    function toggleFilters() {
+      const mobileFilters = document.getElementById('mobileFilters');
+      const isHidden = mobileFilters.style.display === 'none';
+      mobileFilters.style.display = isHidden ? 'grid' : 'none';
+    }
+    
+    function syncFilters(type) {
+      if (type === 'category') {
+        const mobile = document.getElementById('categoryFilterMobile').value;
+        document.getElementById('categoryFilter').value = mobile;
+      } else if (type === 'level') {
+        const mobile = document.getElementById('levelFilterMobile').value;
+        document.getElementById('levelFilter').value = mobile;
+      } else if (type === 'sort') {
+        const mobile = document.getElementById('sortFilterMobile').value;
+        document.getElementById('sortFilter').value = mobile;
+      }
+      filterSkills();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills to Teach | SkillSwap</title>
+  <meta name="description" content="Find teaching opportunities and post your skills to connect with eager learners.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸŽ“</text></svg>">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="navbar-inner">
+        <div class="navbar-content glass">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c0 2 6 3 6 3s6-1 6-3v-5"/>
+              </svg>
+            </div>
+            <span class="logo-text">SkillSwap</span>
+          </a>
+          
+          <div class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="learn.html" class="nav-link">Learn</a>
+            <a href="teach.html" class="nav-link active">Teach</a>
+            <a href="messages.html" class="nav-link nav-auth-user hidden nav-messages">Messages</a>
+            <a href="auth.html" class="nav-link nav-auth-guest">Sign In</a>
+            <span class="nav-link nav-auth-user hidden nav-user-name" id="navUserDesktop"></span>
+            <a href="#" class="nav-link nav-auth-user hidden nav-logout">Log out</a>
+          </div>
+          
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        
+        <div class="mobile-menu" id="mobileMenu">
+          <a href="index.html" class="nav-link">Home</a>
+          <a href="learn.html" class="nav-link">Learn</a>
+          <a href="teach.html" class="nav-link active">Teach</a>
+          <a href="messages.html" class="nav-link nav-auth-user hidden nav-messages">Messages</a>
+          <a href="auth.html" class="nav-link nav-auth-guest">Sign In</a>
+          <span class="nav-link nav-auth-user hidden nav-user-name"></span>
+          <a href="#" class="nav-link nav-auth-user hidden nav-logout">Log out</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main style="padding-top: 7rem; padding-bottom: 3rem;">
+      <div class="container">
+        <!-- Page Header -->
+        <div class="flex justify-between items-center" style="margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem;">
+          <div class="section-header" style="margin-bottom: 0;">
+            <h2 class="section-title">Skills You Can Teach</h2>
+            <p class="section-subtitle">Connect with learners looking for your expertise. Browse teaching requests or post your own skill.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openPostModal()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+            Post a Skill
+          </button>
+        </div>
+        
+        <!-- Search & Filters -->
+        <div class="search-bar glass animate-fade-in-up">
+          <div class="flex flex-col" style="gap: 1rem;">
+            <div class="flex" style="gap: 1rem; flex-wrap: wrap;">
+              <!-- Search Input -->
+              <div class="search-input-wrapper" style="flex: 1; min-width: 200px;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"/>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" class="search-input" id="searchInput" placeholder="Search teaching requests..." oninput="filterRequests()">
+                <button class="search-clear hidden" id="searchClear" onclick="clearSearch()">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                  </svg>
+                </button>
+              </div>
+              
+              <!-- Mobile Filter Toggle -->
+              <button class="filters-toggle" id="filtersToggle" onclick="toggleFilters()">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="4" y1="21" x2="4" y2="14"/>
+                  <line x1="4" y1="10" x2="4" y2="3"/>
+                  <line x1="12" y1="21" x2="12" y2="12"/>
+                  <line x1="12" y1="8" x2="12" y2="3"/>
+                  <line x1="20" y1="21" x2="20" y2="16"/>
+                  <line x1="20" y1="12" x2="20" y2="3"/>
+                  <line x1="1" y1="14" x2="7" y2="14"/>
+                  <line x1="9" y1="8" x2="15" y2="8"/>
+                  <line x1="17" y1="16" x2="23" y2="16"/>
+                </svg>
+                Filters
+              </button>
+              
+              <!-- Desktop Filters -->
+              <div class="filters-row">
+                <select class="filter-select" id="categoryFilter" onchange="filterRequests()">
+                  <option value="All">All Categories</option>
+                  <option value="Photography">Photography</option>
+                  <option value="Music">Music</option>
+                  <option value="Wellness">Wellness</option>
+                  <option value="Art">Art</option>
+                  <option value="Cooking">Cooking</option>
+                  <option value="Technology">Technology</option>
+                  <option value="Languages">Languages</option>
+                  <option value="Crafts">Crafts</option>
+                  <option value="Dance">Dance</option>
+                  <option value="Lifestyle">Lifestyle</option>
+                </select>
+                
+                <select class="filter-select" id="levelFilter" onchange="filterRequests()">
+                  <option value="All Levels">All Levels</option>
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+              </div>
+            </div>
+            
+            <!-- Mobile Filters Panel -->
+            <div class="mobile-filters hidden" id="mobileFilters" style="display: none; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+              <select class="filter-select" id="categoryFilterMobile" onchange="syncFilters('category')">
+                <option value="All">All Categories</option>
+                <option value="Photography">Photography</option>
+                <option value="Music">Music</option>
+                <option value="Wellness">Wellness</option>
+                <option value="Art">Art</option>
+                <option value="Cooking">Cooking</option>
+                <option value="Technology">Technology</option>
+                <option value="Languages">Languages</option>
+                <option value="Crafts">Crafts</option>
+                <option value="Dance">Dance</option>
+                <option value="Lifestyle">Lifestyle</option>
+              </select>
+              
+              <select class="filter-select" id="levelFilterMobile" onchange="syncFilters('level')">
+                <option value="All Levels">All Levels</option>
+                <option value="Beginner">Beginner</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Advanced">Advanced</option>
+              </select>
+            </div>
+          </div>
+          
+          <!-- Results Info -->
+          <div class="results-info">
+            <p class="results-count">
+              Showing <span id="resultsCount">12</span> requests
+            </p>
+            <button class="clear-filters" id="clearFilters" onclick="clearAllFilters()">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+              Clear filters
+            </button>
+          </div>
+        </div>
+        
+        <!-- Teaching Requests Grid -->
+        <div class="skills-grid" id="requestsGrid">
+          <!-- Requests will be populated by JavaScript -->
+        </div>
+        
+        <!-- Empty State -->
+        <div class="empty-state glass hidden" id="emptyState">
+          <div class="empty-state-icon">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+          </div>
+          <h3 class="empty-state-title">No requests found</h3>
+          <p class="empty-state-text">Try adjusting your search or be the first to post a skill</p>
+          <button class="btn btn-primary" onclick="clearAllFilters()">Clear All Filters</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Post Skill Modal -->
+    <div class="modal-overlay" id="postModal">
+      <div class="modal glass animate-scale-in">
+        <div class="modal-header">
+          <h2 class="modal-title">Post a Skill</h2>
+          <button class="modal-close" onclick="closePostModal()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+        
+        <form id="postForm" onsubmit="handlePost(event)">
+          <!-- Skill Name -->
+          <div class="form-group">
+            <label class="form-label" for="skillName">Skill Name</label>
+            <input type="text" id="skillName" class="form-input" placeholder="e.g., Guitar Lessons, Web Development..." style="padding-left: 1rem;" required>
+          </div>
+          
+          <!-- Category -->
+          <div class="form-group">
+            <label class="form-label" for="skillCategory">Category</label>
+            <select id="skillCategory" class="filter-select" style="width: 100%;">
+              <option value="Photography">Photography</option>
+              <option value="Music">Music</option>
+              <option value="Wellness">Wellness</option>
+              <option value="Art">Art</option>
+              <option value="Cooking">Cooking</option>
+              <option value="Technology" selected>Technology</option>
+              <option value="Languages">Languages</option>
+              <option value="Crafts">Crafts</option>
+              <option value="Dance">Dance</option>
+              <option value="Lifestyle">Lifestyle</option>
+            </select>
+          </div>
+          
+          <!-- Experience Level -->
+          <div class="form-group">
+            <label class="form-label">Experience Level</label>
+            <div class="level-buttons">
+              <button type="button" class="level-btn" data-level="Beginner" onclick="selectLevel('Beginner')">Beginner</button>
+              <button type="button" class="level-btn active" data-level="Intermediate" onclick="selectLevel('Intermediate')">Intermediate</button>
+              <button type="button" class="level-btn" data-level="Advanced" onclick="selectLevel('Advanced')">Advanced</button>
+            </div>
+          </div>
+          
+          <!-- Cost Per Hour -->
+          <div class="form-group">
+            <label class="form-label" for="costPerHour">Cost Per Hour</label>
+            <div class="form-input-wrapper">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="1" x2="12" y2="23"/>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+              <input type="number" id="costPerHour" class="form-input tabular-nums" placeholder="45" min="1" required>
+              <span style="position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); font-size: 0.875rem; color: var(--warm-gray); font-family: var(--font-mono);">/hr</span>
+            </div>
+          </div>
+          
+          <!-- Time Slots -->
+          <div class="form-group">
+            <label class="form-label">Available Time Slots</label>
+            <p style="font-size: 0.75rem; color: var(--warm-gray); margin-bottom: 0.75rem;">Select the times you're available to teach</p>
+            <div class="time-slots-grid" id="timeSlots">
+              <button type="button" class="time-slot" data-slot="Mon 9:00 AM" onclick="toggleTimeSlot(this)">Mon 9AM</button>
+              <button type="button" class="time-slot" data-slot="Mon 2:00 PM" onclick="toggleTimeSlot(this)">Mon 2PM</button>
+              <button type="button" class="time-slot" data-slot="Tue 10:00 AM" onclick="toggleTimeSlot(this)">Tue 10AM</button>
+              <button type="button" class="time-slot" data-slot="Tue 4:00 PM" onclick="toggleTimeSlot(this)">Tue 4PM</button>
+              <button type="button" class="time-slot" data-slot="Wed 9:00 AM" onclick="toggleTimeSlot(this)">Wed 9AM</button>
+              <button type="button" class="time-slot" data-slot="Wed 2:00 PM" onclick="toggleTimeSlot(this)">Wed 2PM</button>
+              <button type="button" class="time-slot" data-slot="Thu 10:00 AM" onclick="toggleTimeSlot(this)">Thu 10AM</button>
+              <button type="button" class="time-slot" data-slot="Thu 4:00 PM" onclick="toggleTimeSlot(this)">Thu 4PM</button>
+              <button type="button" class="time-slot" data-slot="Fri 9:00 AM" onclick="toggleTimeSlot(this)">Fri 9AM</button>
+              <button type="button" class="time-slot" data-slot="Fri 2:00 PM" onclick="toggleTimeSlot(this)">Fri 2PM</button>
+              <button type="button" class="time-slot" data-slot="Sat 10:00 AM" onclick="toggleTimeSlot(this)">Sat 10AM</button>
+              <button type="button" class="time-slot" data-slot="Sun 10:00 AM" onclick="toggleTimeSlot(this)">Sun 10AM</button>
+            </div>
+            <p id="selectedSlots" style="font-size: 0.75rem; color: var(--warm-gray); margin-top: 0.5rem;"></p>
+          </div>
+          
+          <!-- Description -->
+          <div class="form-group">
+            <label class="form-label" for="description">Description (Optional)</label>
+            <textarea id="description" class="form-input" style="padding-left: 1rem; min-height: 80px; resize: none;" placeholder="Tell learners about your teaching style and what they can expect..."></textarea>
+          </div>
+          
+          <!-- Submit Buttons -->
+          <div class="flex gap-4" style="margin-top: 0.5rem;">
+            <button type="button" class="btn btn-secondary w-full" onclick="closePostModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary w-full">Post Skill</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-gradient"></div>
+      <div class="footer-content">
+        <div class="footer-bottom" style="margin-top: 0; padding-top: 0; border-top: none;">
+          <p>&copy; 2024 SkillSwap. All rights reserved.</p>
+          <p>Made with passion for lifelong learners</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js?v=4"></script>
+  <script src="js/session-nav.js"></script>
+  <script>
+    let selectedLevel = 'Intermediate';
+    let selectedTimeSlots = [];
+    
+    // Initial render
+    document.addEventListener('DOMContentLoaded', function() {
+      renderRequests(teachingRequestsData);
+    });
+    
+    function renderRequests(requests) {
+      const container = document.getElementById('requestsGrid');
+      const emptyState = document.getElementById('emptyState');
+      const resultsCount = document.getElementById('resultsCount');
+      
+      resultsCount.textContent = requests.length;
+      
+      if (requests.length === 0) {
+        container.style.display = 'none';
+        emptyState.classList.remove('hidden');
+      } else {
+        container.style.display = 'grid';
+        emptyState.classList.add('hidden');
+        container.innerHTML = requests.map((request, index) => createRequestCard(request, index)).join('');
+      }
+    }
+    
+    function filterRequests() {
+      const search = document.getElementById('searchInput').value.toLowerCase();
+      const category = document.getElementById('categoryFilter').value;
+      const level = document.getElementById('levelFilter').value;
+      
+      // Show/hide search clear button
+      const searchClear = document.getElementById('searchClear');
+      if (search) {
+        searchClear.classList.remove('hidden');
+      } else {
+        searchClear.classList.add('hidden');
+      }
+      
+      // Show/hide clear all filters button
+      const clearFilters = document.getElementById('clearFilters');
+      if (search || category !== 'All' || level !== 'All Levels') {
+        clearFilters.classList.add('show');
+      } else {
+        clearFilters.classList.remove('show');
+      }
+      
+      const filtered = teachingRequestsData.filter(request => {
+        const matchesSearch = !search || 
+          request.title.toLowerCase().includes(search) ||
+          request.description.toLowerCase().includes(search) ||
+          request.learner.toLowerCase().includes(search) ||
+          request.category.toLowerCase().includes(search);
+        
+        const matchesCategory = category === 'All' || request.category === category;
+        const matchesLevel = level === 'All Levels' || request.level === level;
+        
+        return matchesSearch && matchesCategory && matchesLevel;
+      });
+      
+      renderRequests(filtered);
+    }
+    
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      filterRequests();
+    }
+    
+    function clearAllFilters() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('categoryFilter').value = 'All';
+      document.getElementById('levelFilter').value = 'All Levels';
+      
+      // Sync mobile filters
+      document.getElementById('categoryFilterMobile').value = 'All';
+      document.getElementById('levelFilterMobile').value = 'All Levels';
+      
+      filterRequests();
+    }
+    
+    function toggleFilters() {
+      const mobileFilters = document.getElementById('mobileFilters');
+      const isHidden = mobileFilters.style.display === 'none';
+      mobileFilters.style.display = isHidden ? 'grid' : 'none';
+    }
+    
+    function syncFilters(type) {
+      if (type === 'category') {
+        const mobile = document.getElementById('categoryFilterMobile').value;
+        document.getElementById('categoryFilter').value = mobile;
+      } else if (type === 'level') {
+        const mobile = document.getElementById('levelFilterMobile').value;
+        document.getElementById('levelFilter').value = mobile;
+      }
+      filterRequests();
+    }
+    
+    // Modal Functions
+    function openPostModal() {
+      fetch('api/me.php', {
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' }
+      })
+        .then(function (r) {
+          return r.json();
+        })
+        .then(function (d) {
+          if (!d.success) {
+            alert('Please sign in to post a skill.');
+            window.location.href = 'auth.html';
+            return;
+          }
+          document.getElementById('postModal').classList.add('open');
+          document.body.style.overflow = 'hidden';
+        })
+        .catch(function () {
+          alert('Please sign in to post a skill.');
+          window.location.href = 'auth.html';
+        });
+    }
+    
+    function closePostModal() {
+      document.getElementById('postModal').classList.remove('open');
+      document.body.style.overflow = '';
+      resetForm();
+    }
+    
+    function resetForm() {
+      document.getElementById('postForm').reset();
+      selectedLevel = 'Intermediate';
+      selectedTimeSlots = [];
+      
+      // Reset level buttons
+      document.querySelectorAll('.level-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.level === 'Intermediate') btn.classList.add('active');
+      });
+      
+      // Reset time slots
+      document.querySelectorAll('.time-slot').forEach(btn => btn.classList.remove('active'));
+      document.getElementById('selectedSlots').textContent = '';
+    }
+    
+    function selectLevel(level) {
+      selectedLevel = level;
+      document.querySelectorAll('.level-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.level === level);
+      });
+    }
+    
+    function toggleTimeSlot(btn) {
+      const slot = btn.dataset.slot;
+      btn.classList.toggle('active');
+      
+      if (selectedTimeSlots.includes(slot)) {
+        selectedTimeSlots = selectedTimeSlots.filter(s => s !== slot);
+      } else {
+        selectedTimeSlots.push(slot);
+      }
+      
+      const count = selectedTimeSlots.length;
+      document.getElementById('selectedSlots').textContent = count > 0 ? `${count} slot${count > 1 ? 's' : ''} selected` : '';
+    }
+    
+    function handlePost(event) {
+      event.preventDefault();
+
+      var fd = new FormData();
+      fd.append('title', document.getElementById('skillName').value.trim());
+      fd.append('category', document.getElementById('skillCategory').value);
+      fd.append('level', selectedLevel);
+      fd.append('price', document.getElementById('costPerHour').value);
+      fd.append('description', document.getElementById('description').value);
+      fd.append('time_slots', JSON.stringify(selectedTimeSlots));
+
+      var submitBtn = document.querySelector('#postForm button[type="submit"]');
+      if (submitBtn) submitBtn.disabled = true;
+
+      fetch('api/skills.php', {
+        method: 'POST',
+        body: fd,
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' }
+      })
+        .then(function (r) {
+          return r.json();
+        })
+        .then(function (data) {
+          if (!data.success) {
+            alert(data.message || 'Could not post your skill.');
+            return;
+          }
+          alert('Skill posted successfully! Learners can find it on the Learn page.');
+          closePostModal();
+        })
+        .catch(function () {
+          alert('Could not reach the server. Check your connection and URL (use http://, not file://).');
+        })
+        .finally(function () {
+          if (submitBtn) submitBtn.disabled = false;
+        });
+    }
+    
+    // Close modal on overlay click
+    document.getElementById('postModal').addEventListener('click', function(e) {
+      if (e.target === this) {
+        closePostModal();
+      }
+    });
+  </script>
+</body>
+</html>

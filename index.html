@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SkillSwap</title>
+  <meta name="description" content="Jack of all trades, master of none but better than a master of one. Discover, learn, and teach skills.">
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>ðŸŽ“</text></svg>">
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="navbar-inner">
+        <div class="navbar-content glass">
+          <a href="index.html" class="logo">
+            <div class="logo-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c0 2 6 3 6 3s6-1 6-3v-5"/>
+              </svg>
+            </div>
+            <span class="logo-text">SkillSwap</span>
+          </a>
+          
+          <div class="nav-links">
+            <a href="index.html" class="nav-link active">Home</a>
+            <a href="learn.html" class="nav-link">Learn</a>
+            <a href="teach.html" class="nav-link">Teach</a>
+            <a href="messages.html" class="nav-link nav-auth-user hidden nav-messages">Messages</a>
+            <a href="auth.html" class="nav-link nav-auth-guest">Sign In</a>
+            <span class="nav-link nav-auth-user hidden nav-user-name" id="navUserDesktop"></span>
+            <a href="#" class="nav-link nav-auth-user hidden nav-logout">Log out</a>
+          </div>
+          
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        
+        <div class="mobile-menu" id="mobileMenu">
+          <a href="index.html" class="nav-link active">Home</a>
+          <a href="learn.html" class="nav-link">Learn</a>
+          <a href="teach.html" class="nav-link">Teach</a>
+          <a href="messages.html" class="nav-link nav-auth-user hidden nav-messages">Messages</a>
+          <a href="auth.html" class="nav-link nav-auth-guest">Sign In</a>
+          <span class="nav-link nav-auth-user hidden nav-user-name"></span>
+          <a href="#" class="nav-link nav-auth-user hidden nav-logout">Log out</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left - Content -->
+          <div class="animate-fade-in-up">
+            <span class="hero-badge">JS project</span>
+            <h1 class="hero-title">SkillSwap</h1>
+            <p class="hero-subtitle">
+              Jack of all trades, master of none but better than a master of one.
+            </p>
+            
+            <div class="hero-buttons">
+              <a href="learn.html" class="btn btn-primary">
+                Explore Skills
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </a>
+              <a href="teach.html" class="btn btn-secondary">
+                Teach a Skill
+              </a>
+            </div>
+            
+            <div class="hero-stats">
+              <div class="hero-stat">
+                <div class="hero-stat-value tabular-nums">500+</div>
+                <div class="hero-stat-label">Skills</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-value tabular-nums">2,000+</div>
+                <div class="hero-stat-label">Teachers</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-value tabular-nums">50,000+</div>
+                <div class="hero-stat-label">Students</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right - Image -->
+          <div class="hero-image-wrapper animate-fade-in-up delay-2">
+            <div class="hero-image-card glass">
+              <div class="hero-image-inner">
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80" alt="Featured workspace">
+                <div class="hero-image-overlay"></div>
+              </div>
+            </div>
+            
+            <!-- Floating Badge -->
+            <div class="hero-floating-badge glass">
+              <div class="hero-floating-badge-inner">
+                <div class="hero-floating-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="8" r="7"/>
+                    <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+                  </svg>
+                </div>
+                <div class="hero-floating-text">
+                  <h4>Featured Today</h4>
+                  <p>Portrait Photography</p>
+                </div>
+              </div>
+            </div>
+            
+            <div class="hero-decoration-1"></div>
+            <div class="hero-decoration-2"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header center">
+          <h2 class="section-title">Why Choose SkillSwap</h2>
+          <p class="section-subtitle">Connect with passionate teachers and learners in a sophisticated learning environment.</p>
+        </div>
+        
+        <div class="features-grid">
+          <div class="card feature-card animate-fade-in-up">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Diverse Skills</h3>
+            <p class="feature-description">From arts to technology, find skills that match your passion.</p>
+          </div>
+          
+          <div class="card feature-card animate-fade-in-up delay-1">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Expert Teachers</h3>
+            <p class="feature-description">Learn from verified professionals with real-world experience.</p>
+          </div>
+          
+          <div class="card feature-card animate-fade-in-up delay-2">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Quality Sessions</h3>
+            <p class="feature-description">Personalized one-on-one sessions tailored to your pace.</p>
+          </div>
+          
+          <div class="card feature-card animate-fade-in-up delay-3">
+            <div class="feature-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="8" r="7"/>
+                <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/>
+              </svg>
+            </div>
+            <h3 class="feature-title">Certified Learning</h3>
+            <p class="feature-description">Earn certificates and build your skill portfolio.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Skills Section -->
+    <section class="section" style="background: linear-gradient(to bottom, transparent, rgba(245, 242, 237, 0.5), transparent);">
+      <div class="container">
+        <div class="flex justify-between items-center" style="margin-bottom: 3rem; flex-wrap: wrap; gap: 1rem;">
+          <div class="section-header" style="margin-bottom: 0;">
+            <h2 class="section-title">Featured Skills</h2>
+            <p class="section-subtitle">Discover popular skills taught by our expert instructors.</p>
+          </div>
+          <a href="learn.html" class="btn btn-secondary">
+            View All Skills
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+        
+        <div class="skills-grid" id="featuredSkills">
+          <!-- Skills will be populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section">
+      <div class="container">
+        <div class="card cta-section animate-fade-in-up">
+          <h2 class="cta-title">Share Your Expertise</h2>
+          <p class="cta-subtitle">Join our community of passionate teachers. Share your skills, inspire others, and earn while doing what you love.</p>
+          <a href="teach.html" class="btn btn-primary">
+            Start Teaching Today
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-gradient"></div>
+      <div class="footer-content">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="index.html" class="logo">
+              <div class="logo-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                  <path d="M6 12v5c0 2 6 3 6 3s6-1 6-3v-5"/>
+                </svg>
+              </div>
+              <span class="logo-text">SkillSwap</span>
+            </a>
+            <p>Connecting passionate learners with skilled teachers. Master new skills or share your expertise with the world.</p>
+            <div class="social-links">
+              <a href="#" class="social-link" aria-label="Twitter">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"/>
+                </svg>
+              </a>
+              <a href="#" class="social-link" aria-label="LinkedIn">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                  <rect x="2" y="9" width="4" height="12"/>
+                  <circle cx="4" cy="4" r="2"/>
+                </svg>
+              </a>
+              <a href="#" class="social-link" aria-label="GitHub">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+              </a>
+              <a href="#" class="social-link" aria-label="Email">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                  <polyline points="22,6 12,13 2,6"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+          
+          <div class="footer-column">
+            <h4>Platform</h4>
+            <ul>
+              <li><a href="learn.html">Browse Skills</a></li>
+              <li><a href="teach.html">Teach a Skill</a></li>
+              <li><a href="#">How It Works</a></li>
+              <li><a href="#">Pricing</a></li>
+            </ul>
+          </div>
+          
+          <div class="footer-column">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Press</a></li>
+            </ul>
+          </div>
+          
+          <div class="footer-column">
+            <h4>Support</h4>
+            <ul>
+              <li><a href="#">Help Center</a></li>
+              <li><a href="#">Contact</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Service</a></li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="footer-bottom">
+          <p>&copy; 2024 SkillSwap. All rights reserved.</p>
+          <p>Made with passion for lifelong learners</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script src="js/main.js?v=4"></script>
+  <script src="js/session-nav.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const container = document.getElementById('featuredSkills');
+      if (!container) return;
+      var featuredUrl = new URL('api/skills.php', window.location.href);
+      featuredUrl.searchParams.set('limit', '4');
+      fetch(featuredUrl.href, {
+        credentials: 'same-origin',
+        headers: { Accept: 'application/json' }
+      })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.json();
+        })
+        .then(function (data) {
+          let list = [];
+          if (data.success && data.data && data.data.skills && data.data.skills.length) {
+            list = data.data.skills;
+          } else {
+            list = skillsData.slice(0, 4);
+          }
+          container.innerHTML = list.map(function (skill, index) {
+            return createSkillCard(skill, index);
+          }).join('');
+        })
+        .catch(function () {
+          container.innerHTML = skillsData.slice(0, 4).map(function (skill, index) {
+            return createSkillCard(skill, index);
+          }).join('');
+        });
+    });
+  </script>
+</body>
+</html>
